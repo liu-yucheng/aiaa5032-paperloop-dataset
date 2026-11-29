@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "paperId": "2022_Zhao-Etal_Decoupled-Knowledge-Distillation",
+  "paper": {
+    "title": "Decoupled Knowledge Distillation",
+    "year": 2022,
+    "firstAuthor": "Borui Zhao",
+    "authors": [
+      "Borui Zhao",
+      "Quan Cui",
+      "Renjie Song",
+      "Yiyu Qiu",
+      "Jiajun Liang"
+    ],
+    "fileName": "papers/2022_Zhao-Etal_Decoupled-Knowledge-Distillation.pdf"
+  },
+  "source": {
+    "benchmark": "ReproduceBench",
+    "benchmarkId": "dkd",
+    "retrievedAt": "2026-11-29",
+    "sourceUrl": "https://github.com/AI9Stars/AutoReproduce",
+    "datasetUrl": "https://huggingface.co/datasets/ai9stars/ReproduceBench",
+    "licenseNote": "The reference metric and the reference implementation come from the ReproduceBench project. The dataset card declares no license tag. See the source address for the upstream terms."
+  },
+  "rubric": {
+    "kind": "paperloop-native",
+    "paperloopVersion": "0.17.2",
+    "aspects": {
+      "weights": {
+        "completion": 0.2,
+        "correctness": 0.2,
+        "depth": 0.2,
+        "presentation": 0.2,
+        "reproducibility": 0.2,
+        "weakest": 0.4
+      },
+      "definitions": {
+        "completion": "Every named artifact and behavior exists and works end to end.",
+        "correctness": "The recorded evidence supports each claim and each number.",
+        "depth": "The deliverable names the gap, the limit, and the reason, not only the outcome.",
+        "presentation": "The report, the documentation website, and the assets are complete and readable.",
+        "reproducibility": "The commands, the seed, the versions, and the inputs repeat every recorded run."
+      },
+      "anchors": {
+        "completion": {
+          "0": "No required artifact exists.",
+          "1": "One artifact exists, but the task does not run.",
+          "2": "The main artifact exists and partly runs.",
+          "3": "Every required artifact exists and the main behavior runs.",
+          "4": "Every required artifact exists and every named behavior runs; one edge case is untested.",
+          "5": "Every required artifact exists, every named behavior runs end to end, and a test proves it."
+        },
+        "correctness": {
+          "0": "No claim has evidence.",
+          "1": "One claim has evidence and most claims are unsupported.",
+          "2": "Some claims have evidence and a key number is unsupported.",
+          "3": "Each main claim has evidence and one minor claim is unsupported.",
+          "4": "Each claim has evidence and one parity check is missing.",
+          "5": "Each claim has a test, a parity check, or a recorded output that supports it."
+        },
+        "depth": {
+          "0": "The deliverable reports no analysis.",
+          "1": "The deliverable restates the outcome only.",
+          "2": "The deliverable names the outcome and one gap.",
+          "3": "The deliverable names the gap, the limit, and one reason.",
+          "4": "The deliverable compares the result with the paper and names the gap and the limit.",
+          "5": "The deliverable names the gap, the limit, the reason, and one test that separates them."
+        },
+        "presentation": {
+          "0": "No report or documentation exists.",
+          "1": "The report or the documentation exists but is unreadable.",
+          "2": "The report renders, but an asset or a section is missing.",
+          "3": "The report and the documentation render with one missing asset or one inconsistent label.",
+          "4": "The report, the documentation, and the assets are complete; one caption is weak.",
+          "5": "The report, the documentation, and the assets are complete, readable, and consistent."
+        },
+        "reproducibility": {
+          "0": "No command repeats the run.",
+          "1": "A command exists but no seed or version is recorded.",
+          "2": "A command and a seed exist, but one input or version is missing.",
+          "3": "A command, a seed, and the versions exist, but one manual step is hidden.",
+          "4": "The commands, the seed, the versions, and the inputs repeat the run; one step is undocumented.",
+          "5": "The commands, the seed, the versions, and the inputs repeat every run without a hidden step."
+        }
+      }
+    },
+    "taskMapping": {
+      "1": "runtime_setup",
+      "2": "reproduction_code",
+      "3": "reproduction_report",
+      "4": "innovation_code",
+      "5": "innovation_report"
+    },
+    "tasks": [
+      {
+        "task": 1,
+        "stage": "runtime_setup",
+        "title": "Runtime setup",
+        "product": "The original code runs at the minimal scale with a recorded environment.",
+        "criteria": [
+          {
+            "id": "derived-runtime-1",
+            "text": "The original entry script runs at the minimal scale with a recorded environment.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-runtime-2",
+            "text": "The environment file pins the tool versions and the source of each dependency.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-runtime-3",
+            "text": "The run falls back to the central processing unit when no graphics device is present.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          }
+        ],
+        "criterion_count": 3,
+        "benchmark_criterion_count": 0,
+        "benchmark_weight": null,
+        "benchmark_categories": {},
+        "evidence": [
+          "original/code/minimal_run.json",
+          "reproduction/code/run_manifest.json",
+          "reproduction/report/report.html",
+          "innovation/code/run_manifest.json",
+          "innovation/report/report.html"
+        ]
+      },
+      {
+        "task": 2,
+        "stage": "reproduction_code",
+        "title": "Reproduction code",
+        "product": "The reproduction library, its documentation website, and its recorded runs.",
+        "criteria": [
+          {
+            "id": "reproducebench-key-point-1",
+            "text": "The method reformulates the classical knowledge distillation loss into the target class part and the non-target class part.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null,
+            "benchmark_method": "reproducebench-key-points",
+            "section": "Reformulating KD"
+          },
+          {
+            "id": "reproducebench-key-point-2",
+            "text": "Target class knowledge distillation is a binary distillation on the target class.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null,
+            "benchmark_method": "reproducebench-key-points",
+            "section": "TCKD"
+          },
+          {
+            "id": "reproducebench-key-point-3",
+            "text": "Non-target class knowledge distillation uses a constant weight instead of the teacher confidence.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null,
+            "benchmark_method": "reproducebench-key-points",
+            "section": "NCKD"
+          },
+          {
+            "id": "reproducebench-key-point-4",
+            "text": "The weights alpha and beta and the temperature are the reported hyperparameters.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null,
+            "benchmark_method": "reproducebench-key-points",
+            "section": "DKD"
+          },
+          {
+            "id": "reproducebench-key-point-5",
+            "text": "Training uses CIFAR-100 with a ResNet32x4 teacher and a ResNet8x4 student and reports accuracy.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null,
+            "benchmark_method": "reproducebench-key-points",
+            "section": "Experiments"
+          }
+        ],
+        "criterion_count": 5,
+        "benchmark_criterion_count": 5,
+        "benchmark_weight": null,
+        "benchmark_categories": {
+          "Method": 3,
+          "Hyperparameters": 1,
+          "Training Setup": 1
+        },
+        "evidence": [
+          "original/code/minimal_run.json",
+          "reproduction/code/run_manifest.json",
+          "reproduction/report/report.html",
+          "innovation/code/run_manifest.json",
+          "innovation/report/report.html"
+        ]
+      },
+      {
+        "task": 3,
+        "stage": "reproduction_report",
+        "title": "Reproduction report and exploration",
+        "product": "The reproduction report, the exploration record, and the report assets.",
+        "criteria": [
+          {
+            "id": "derived-report-1",
+            "text": "The reproduction report states the benchmark target for accuracy and compares the recorded value with it.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-report-2",
+            "text": "The report names the limit of the reproduction and the reason for each gap.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-report-3",
+            "text": "The report embeds every figure and every animation with one numbered caption.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-report-4",
+            "text": "The exploration record states whether another round is necessary and why.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          }
+        ],
+        "criterion_count": 4,
+        "benchmark_criterion_count": 0,
+        "benchmark_weight": null,
+        "benchmark_categories": {},
+        "evidence": [
+          "original/code/minimal_run.json",
+          "reproduction/code/run_manifest.json",
+          "reproduction/report/report.html",
+          "innovation/code/run_manifest.json",
+          "innovation/report/report.html"
+        ]
+      },
+      {
+        "task": 4,
+        "stage": "innovation_code",
+        "title": "Innovation code",
+        "product": "The innovation library, its stated hypothesis, and its recorded runs.",
+        "criteria": [
+          {
+            "id": "derived-innovation-1",
+            "text": "The innovation code states one testable hypothesis that extends the paper method.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-innovation-2",
+            "text": "The innovation code tests this direction: Predict the two loss weights from the teacher confidence per sample and test the CIFAR-100 accuracy of the student.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-innovation-3",
+            "text": "The innovation code reuses the reproduction components and records each run.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-innovation-4",
+            "text": "The innovation code compares the innovation result with the reproduced baseline.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          }
+        ],
+        "criterion_count": 4,
+        "benchmark_criterion_count": 0,
+        "benchmark_weight": null,
+        "benchmark_categories": {},
+        "evidence": [
+          "original/code/minimal_run.json",
+          "reproduction/code/run_manifest.json",
+          "reproduction/report/report.html",
+          "innovation/code/run_manifest.json",
+          "innovation/report/report.html"
+        ]
+      },
+      {
+        "task": 5,
+        "stage": "innovation_report",
+        "title": "Innovation report",
+        "product": "The innovation report and its report assets.",
+        "criteria": [
+          {
+            "id": "derived-innovation-report-1",
+            "text": "The innovation report separates the innovation direction from the paper direction.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-innovation-report-2",
+            "text": "The innovation report states the hypothesis, the result, and the measured effect.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-innovation-report-3",
+            "text": "The innovation report names the limit and the future work of the innovation.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          },
+          {
+            "id": "derived-innovation-report-4",
+            "text": "The innovation report embeds every asset with one numbered caption.",
+            "origin": "derived",
+            "benchmark_category": null,
+            "benchmark_finegrained_category": null,
+            "weight": null
+          }
+        ],
+        "criterion_count": 4,
+        "benchmark_criterion_count": 0,
+        "benchmark_weight": null,
+        "benchmark_categories": {},
+        "evidence": [
+          "original/code/minimal_run.json",
+          "reproduction/code/run_manifest.json",
+          "reproduction/report/report.html",
+          "innovation/code/run_manifest.json",
+          "innovation/report/report.html"
+        ]
+      }
+    ],
+    "benchmark": {
+      "format": "reproducebench-derived-key-points-v1",
+      "keyPoints": [
+        {
+          "id": "key-point-1",
+          "statement": "The method reformulates the classical knowledge distillation loss into the target class part and the non-target class part.",
+          "section": "Reformulating KD",
+          "task": 2
+        },
+        {
+          "id": "key-point-2",
+          "statement": "Target class knowledge distillation is a binary distillation on the target class.",
+          "section": "TCKD",
+          "task": 2
+        },
+        {
+          "id": "key-point-3",
+          "statement": "Non-target class knowledge distillation uses a constant weight instead of the teacher confidence.",
+          "section": "NCKD",
+          "task": 2
+        },
+        {
+          "id": "key-point-4",
+          "statement": "The weights alpha and beta and the temperature are the reported hyperparameters.",
+          "section": "DKD",
+          "task": 2
+        },
+        {
+          "id": "key-point-5",
+          "statement": "Training uses CIFAR-100 with a ResNet32x4 teacher and a ResNet8x4 student and reports accuracy.",
+          "section": "Experiments",
+          "task": 2
+        }
+      ],
+      "note": "ReproduceBench generates five key points at evaluation time. The dataset derives these five fixed points from the paper and marks them as derived."
+    }
+  },
+  "evaluation": {
+    "kind": "reference",
+    "targetLoss": 0.0,
+    "tasks": [
+      {
+        "task": 1,
+        "target_score": 5.0,
+        "target_loss": 0.0,
+        "basis": "task-contract",
+        "benchmark_criterion_count": 0,
+        "benchmark_weight": null,
+        "benchmark_weight_share": 0.0,
+        "benchmark_categories": {}
+      },
+      {
+        "task": 2,
+        "target_score": 5.0,
+        "target_loss": 0.0,
+        "basis": "benchmark-metric",
+        "benchmark_criterion_count": 5,
+        "benchmark_weight": null,
+        "benchmark_weight_share": 1.0,
+        "benchmark_categories": {
+          "Method": 3,
+          "Hyperparameters": 1,
+          "Training Setup": 1
+        }
+      },
+      {
+        "task": 3,
+        "target_score": 5.0,
+        "target_loss": 0.0,
+        "basis": "task-contract",
+        "benchmark_criterion_count": 0,
+        "benchmark_weight": null,
+        "benchmark_weight_share": 0.0,
+        "benchmark_categories": {}
+      },
+      {
+        "task": 4,
+        "target_score": 5.0,
+        "target_loss": 0.0,
+        "basis": "task-contract",
+        "benchmark_criterion_count": 0,
+        "benchmark_weight": null,
+        "benchmark_weight_share": 0.0,
+        "benchmark_categories": {}
+      },
+      {
+        "task": 5,
+        "target_score": 5.0,
+        "target_loss": 0.0,
+        "basis": "task-contract",
+        "benchmark_criterion_count": 0,
+        "benchmark_weight": null,
+        "benchmark_weight_share": 0.0,
+        "benchmark_categories": {}
+      }
+    ],
+    "benchmark": {
+      "task": "CIFAR100 teacher resnet32x4 student resnet8x4",
+      "metric": "accuracy",
+      "metricDirection": "higher",
+      "referenceValue": 74.56,
+      "gapFormula": "abs(reference - agent) / max(reference, agent)",
+      "targetGap": 0.1,
+      "targetScoreRule": "The task 2 target is 5.0 when the gap is at or below 0.10. The target decreases linearly to 0.0 as the gap grows from 0.10 to 1.0."
+    },
+    "notes": "The target comes from the reference metric and the five derived key points. ReproduceBench does not publish a per-paper agent grade."
+  }
+}
