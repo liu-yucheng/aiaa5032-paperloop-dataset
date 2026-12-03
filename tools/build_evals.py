@@ -4,7 +4,7 @@
 """Build one PaperLoop evaluation file for each paper in the dataset.
 
 The script reads the paper metadata from this file, downloads the original PaperBench rubrics
-into a cache, and writes `dataset/evals/<paperId>.json`. The output follows `evals_design.md`.
+into a cache, and writes `dataset/rubrics/<paperId>.json`. The output follows `evals_design.md`.
 
 Run `python tools/build_evals.py` from the repository root.
 Run `python tools/build_evals.py --check` to validate the written files without a rewrite.
@@ -22,7 +22,7 @@ from typing import Any, Iterable
 
 REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAPER_DIRECTORY = REPOSITORY_ROOT / "dataset" / "papers"
-EVALUATION_DIRECTORY = REPOSITORY_ROOT / "dataset" / "evals"
+EVALUATION_DIRECTORY = REPOSITORY_ROOT / "dataset" / "rubrics"
 CACHE_DIRECTORY = REPOSITORY_ROOT / ".cache" / "paperbench"
 PAPERBENCH_BASE_URL = (
     "https://raw.githubusercontent.com/openai/frontier-evals/main/project/paperbench/data/papers"
