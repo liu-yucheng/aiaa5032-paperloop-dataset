@@ -13,12 +13,12 @@ See [paper-filter.md](./paper-filter.md) for the paper filter.
 ## Structure
 
 The `dataset/papers/` directory contains one Portable Document Format file for each paper.
-The `dataset/evals/` directory contains one evaluation file for each paper.
+The `dataset/rubrics/` directory contains one evaluation file for each paper.
 The two files of one paper share one base name.
 The base name has the form `YEAR_AUTHORS_SHORT-TITLE`.
 The authors field contains the first author and "Etal" when the paper has more than two authors.
 For example, `2021_Desai-Etal_TimeVAE.pdf` is the TimeVAE paper by Desai and other authors from 2021.
-The file `dataset/evals/2021_Desai-Etal_TimeVAE.json` holds the rubric and the reference evaluation
+The file `dataset/rubrics/2021_Desai-Etal_TimeVAE.json` holds the rubric and the reference evaluation
 of that paper.
 
 Each evaluation file holds the PaperLoop-native rubric and the original benchmark material.
