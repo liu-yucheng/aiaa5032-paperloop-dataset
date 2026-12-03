@@ -22,12 +22,12 @@ The dataset uses two directories.
 dataset/
   papers/
     <Year>_<First-Author>[-Etal]_<Short-Title>.pdf
-  evals/
+  rubrics/
     <Year>_<First-Author>[-Etal]_<Short-Title>.json
 ```
 
 One file in `papers/` holds one paper.
-One file in `evals/` holds the rubric and the reference evaluation of the paper with the same base name.
+One file in `rubrics/` holds the rubric and the reference evaluation of the paper with the same base name.
 The base name has three fields: the publication year, the first author, and the short title.
 The author field carries the suffix `-Etal` when the paper has three or more authors.
 The short title carries the main words of the paper title, joined by hyphens.
